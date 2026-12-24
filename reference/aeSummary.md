@@ -28,7 +28,12 @@ aeSummary(events, allocation, arms = NULL)
 
 ## Value
 
-An `ae_summary` with arm, severity, and term tables.
+An `ae_summary` with arm, severity, and term tables. In `by_arm` and
+`by_term`, `ae_risk` and `sae_risk` count distinct affected participants
+divided by all participants allocated to the arm. The term table
+includes observed combinations of arm, MedDRA code, preferred term and
+verbatim term. Participants may appear in several rows. Risks assume
+that event reporting is complete for the supplied allocation.
 
 ## Examples
 

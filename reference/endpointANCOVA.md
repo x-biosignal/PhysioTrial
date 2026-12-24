@@ -3,7 +3,7 @@
 Fits change-from-baseline or follow-up ANCOVA with treatment referenced
 to an explicit control. Reported Cohen d values are unadjusted
 change-score effects delegated to
-[`PhysioExperiment::cohensD()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/cohensD.html)
+[`PhysioExperiment::cohensD()`](https://rdrr.io/pkg/PhysioExperiment/man/cohensD.html)
 and are separate from the adjusted ANCOVA estimate.
 
 ## Usage
@@ -37,7 +37,9 @@ endpointANCOVA(
 
 - control:
 
-  Control-arm label; defaults to the first observed arm.
+  Control-arm label. Defaults to the first observed arm before
+  incomplete rows are removed. Specify this explicitly for order
+  invariance.
 
 - response_scale:
 
@@ -45,7 +47,8 @@ endpointANCOVA(
 
 - conf_level:
 
-  Confidence level for adjusted treatment estimates.
+  Marginal confidence level for each adjusted treatment estimate and
+  each unadjusted Cohen's d.
 
 ## Value
 
@@ -65,5 +68,5 @@ endpointANCOVA(d, "followup", "baseline", "arm")
 #>     arm control estimate std_error df statistic      p_value ci_lower ci_upper
 #>  active control        2       0.2  5        10 0.0001709476 1.485884 2.514116
 #>  cohens_d d_ci_lower d_ci_upper n_arm n_control
-#>  3.464102   0.728371   6.199832     4         4
+#>  3.464102   1.061849     5.7814     4         4
 ```

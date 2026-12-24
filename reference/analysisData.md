@@ -3,7 +3,9 @@
 Filters outcome rows to analysis-set members. LOCF is included only for
 legacy and sensitivity workflows; it is generally unsuitable for primary
 confirmatory inference. Multiple imputation requires an explicit
-callback and never silently substitutes a single imputation.
+callback. Include a row with a missing outcome for every planned visit
+to impute. The function does not create missing rows and warns in
+multiple-imputation mode if any analysis-set member has no outcome rows.
 
 ## Usage
 
@@ -41,7 +43,8 @@ analysisData(
 - value_cols:
 
   Columns subject to missing-data processing. Defaults to every
-  non-ID/non-time column.
+  non-ID/non-time column. Specify the outcomes explicitly to keep
+  treatment assignments and other predictors fixed.
 
 - missing:
 
@@ -49,7 +52,11 @@ analysisData(
 
 - imputer:
 
-  Explicit multiple-imputation callback.
+  Explicit multiple-imputation callback. Every returned data frame must
+  preserve row order, participant IDs, any specified time keys, and all
+  observed entries of `value_cols`. It must fill every missing entry in
+  these columns with a non-missing value (finite for numeric
+  imputations) and leave all other input columns unchanged.
 
 - ...:
 
@@ -58,7 +65,8 @@ analysisData(
 ## Value
 
 A filtered data frame, or a non-empty list of completed data frames for
-a multiple-imputation callback.
+a multiple-imputation callback. A single returned data frame represents
+one draw and cannot quantify between-imputation uncertainty.
 
 ## Examples
 

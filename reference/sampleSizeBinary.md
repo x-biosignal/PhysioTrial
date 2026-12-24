@@ -38,7 +38,10 @@ sampleSizeBinary(
 
 ## Value
 
-A `trial_power` object.
+A `trial_power` object with the same recruitment and cluster fields as
+[`sampleSizeContinuous()`](https://x-biosignal.github.io/PhysioTrial/reference/sampleSizeContinuous.md).
+The normal approximation can be unreliable with very few expected events
+or non-events.
 
 ## See also
 

@@ -2,7 +2,9 @@
 
 Delegates longitudinal modelling and estimated marginal means to
 `PhysioClinStats`. No alternate MMRM or complete-case ANCOVA fallback is
-implemented here.
+implemented here. Numeric visits are ordered numerically. For other
+non-factor labels, the first-appearance order is used. Use explicit
+factor levels for a fixed visit order with character labels.
 
 ## Usage
 
@@ -59,7 +61,10 @@ endpointMMRM(
 
 - conf_level:
 
-  Confidence level.
+  Confidence level. Treatment contrasts and p-values use the same
+  comparison adjustment within each visit. Cohen's d intervals are per
+  comparison and use observations with complete model variables at that
+  visit.
 
 ## Value
 

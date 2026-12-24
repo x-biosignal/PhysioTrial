@@ -29,5 +29,5 @@ Append-only audit data frame.
 sequence <- randomize(Trial("T1", c("A", "B")), n = 4, seed = 1)
 auditLog(sequence)
 #>   event                time seed n_revealed agent
-#> 1  seal 2026-10-03 13:26:40    1          0  <NA>
+#> 1  seal 2026-12-24 14:52:28    1          0  <NA>
 ```

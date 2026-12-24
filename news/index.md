@@ -1,5 +1,50 @@
 # Changelog
 
+## PhysioTrial 0.6.0
+
+- Sample-size functions inflate recruitment separately for each arm and
+  report `enrolled_by_arm`. Cluster counts include planned dropout.
+  Invalid cluster settings, missing design inputs and fractional visit
+  counts now raise errors. The continuous design uses a bracketed
+  search.
+
+- [`aeSummary()`](https://x-biosignal.github.io/PhysioTrial/reference/aeSummary.md)
+  reports distinct participants with serious events and participant
+  risks for each observed term, using the full arm allocation. Ambiguous
+  event and allocation columns and invalid end dates are rejected.
+
+- [`powerBinary()`](https://x-biosignal.github.io/PhysioTrial/reference/powerBinary.md)
+  uses the pooled null variance for the critical value and includes both
+  rejection tails for a two-sided test, including under the null.
+  Pooling failures separately protects near-certain outcomes from
+  rounding. Continuous and binary power and sample-size calculations use
+  upper-tail quantiles to retain very small significance levels.
+
+- [`endpointANCOVA()`](https://x-biosignal.github.io/PhysioTrial/reference/endpointANCOVA.md)
+  uses active-minus-control coefficients independently of session
+  contrast settings. Incomplete observations can no longer change the
+  reference arm or remove an entire comparison without an error.
+
+- [`endpointMMRM()`](https://x-biosignal.github.io/PhysioTrial/reference/endpointMMRM.md)
+  uses the same within-visit adjustment for intervals and p-values,
+  respects numeric visit order and treatment codes, and excludes
+  observations missing model covariates from descriptive effect sizes.
+  Both endpoints pass the requested confidence level to `cohensD()`.
+
+- [`analysisData()`](https://x-biosignal.github.io/PhysioTrial/reference/analysisData.md)
+  checks every multiple-imputation result for changes to observed
+  entries in `value_cols`. A callback that overwrites or removes
+  recorded values now raises an error even if it preserves the row keys.
+  It also rejects changes to other input columns such as treatment
+  assignments, incomplete draws and infinite numeric imputations. It
+  warns if any participant in the analysis set has no outcome rows to
+  impute.
+
+- [`perProtocol()`](https://x-biosignal.github.io/PhysioTrial/reference/perProtocol.md)
+  matches major deviations to participant rows once, preserving the
+  source order and the ordering of exclusion reasons. Analysis-set
+  accessors validate the combined membership in one pass.
+
 ## PhysioTrial 0.5.1
 
 ### Documentation

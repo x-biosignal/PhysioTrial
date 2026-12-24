@@ -12,7 +12,8 @@ powerContinuous(n1, delta, sd, sig_level = 0.05, ratio = 1, sides = 2L)
 
 - n1:
 
-  Control-arm sample size.
+  Control-arm sample size. Both `n1` and `n1 * ratio` must be at least
+  2.
 
 - delta, sd, sig_level, ratio, sides:
 

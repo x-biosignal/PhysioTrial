@@ -49,21 +49,28 @@ sampleSizeContinuous(
 
 - dropout:
 
-  Expected proportion lost to follow-up; inflates enrolment (default 0).
+  Expected proportion lost to follow-up in each arm, in \\\[0, 1)\\
+  (default 0).
 
 - cluster_size:
 
-  Average subjects per cluster for a cluster-randomized design (`NULL` =
-  individually randomized).
+  Average participants recruited per cluster (at least 1). Supply
+  together with `icc` for cluster randomization.
 
 - icc:
 
-  Intra-cluster correlation (required with `cluster_size`).
+  Intra-cluster correlation between 0 and 1, inclusive.
 
 ## Value
 
-A `trial_power` object (`n1`, `n2`, `n_total`, `n_enrolled`, design
-effect, clusters, ...).
+A `trial_power` object. `n1` and `n2` are the required analyzable counts
+after the design effect, with a minimum of two per arm. `n_total` is
+their sum. `enrolled_by_arm` divides each count by the expected
+retention and rounds up separately. `n_enrolled` is the sum of these
+minimum recruitment targets. `clusters` rounds each recruitment target
+up to whole clusters. The design effect uses the supplied mean cluster
+size. This approximation does not model loss of entire clusters or
+small-cluster degrees of freedom.
 
 ## See also
 
